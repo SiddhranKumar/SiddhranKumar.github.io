@@ -484,21 +484,20 @@
       margin-bottom: 36px;
     }
 
-    .featherlite-logo-wrap {
-      position: relative;
+    /* Procedurally recolors the white transparent PNG using CSS masking */
+    .featherlite-logo-mask {
       width: 240px;
       height: 68px;
-      overflow: hidden;
       margin: 0 0 10px;
-    }
-
-    .featherlite-logo-wrap img {
-      position: absolute;
-      width: 320px;
-      max-width: none;
-      height: auto;
-      left: -46px;
-      top: -126px;
+      background-color: #f46c6c;
+      -webkit-mask-image: url('resources/featherlite_logo.png');
+      mask-image: url('resources/featherlite_logo.png');
+      -webkit-mask-size: 320px auto;
+      mask-size: 320px auto;
+      -webkit-mask-position: -46px -126px;
+      mask-position: -46px -126px;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
     }
 
     .studio-grid {
@@ -888,9 +887,7 @@
         <span class="kicker">05 / Studio &amp; Earlier Games</span>
         <div class="studio-intro">
           <h2 class="project-title" style="margin-bottom: 8px;">
-            <div class="featherlite-logo-wrap">
-              <img src="resources/featherlite_logo.png" alt="featherLITE Studio" loading="lazy" />
-            </div>
+            <div class="featherlite-logo-mask" role="img" aria-label="featherLITE Studio"></div>
           </h2>
           <p class="project-meta">Founder &middot; Aug 2022 – Present</p>
           <p style="margin:0 0 12px; font-size:0.98rem; color:#d4d4d8;">
@@ -920,7 +917,7 @@
               I built <em>ICARUS</em> in 9th grade with my friends as featherLITE&rsquo;s very first release. It is a narrative game centered around realistic sailing mechanics that kicked off everything we&rsquo;ve built together as a studio since.
             </p>
             <div class="project-links">
-              <a href="https://featherlite.itch.io/icarus" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+              <a href="https://siddhranmkumar.wixsite.com/mysite/icarus" target="_blank" rel="noopener noreferrer">Download on our website (Win64) &rarr;</a>
             </div>
           </article>
 
@@ -936,13 +933,13 @@
               A retro 2-player PvP web game designed to be played together on one screen.
             </p>
             <div class="project-links">
-              <a href="https://featherlite.itch.io/block-warriors" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+              <a href="https://siddhranmkumar.wixsite.com/mysite/block-warriors" target="_blank" rel="noopener noreferrer">Play on our website &rarr;</a>
             </div>
             <div class="fun-fact">
-              <span class="fun-fact-label">Fun Fact &middot; Early Build</span>
+              <span class="fun-fact-label">Fun Fact</span>
               It actually started as a single-player platformer before pivoting to a collaborative 2-player game to better fit browser game audiences. You can download an early prototype of that original platformer below if you want to see how much it changed!
               <br />
-              <a class="download-link" href="resources/BlockWarriors_EarlyDemo.zip" download>Download Early Platformer Demo (.zip &middot; 26.9 MB) &darr;</a>
+              <a class="download-link" href="resources/BlockWarriors_EarlyDemo.zip" download>Download Early Platformer Demo (.zip) &darr;</a>
             </div>
           </article>
         </div>
