@@ -257,6 +257,13 @@
       line-height: 1.5;
     }
 
+    .story-blurb {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      opacity: 0.92;
+    }
+
     .collab-note {
       margin: 0 0 16px;
       padding-left: 12px;
@@ -289,10 +296,31 @@
     .project-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px 20px;
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.85rem;
       margin-top: 8px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #eef3f8;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 150ms ease, opacity 150ms ease;
+    }
+
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      opacity: 1;
     }
 
     .status-tag {
@@ -741,7 +769,7 @@
 
   <main>
 
-    <!-- 2. WALKTHROUGH PLUS (+ NEURAL LAB) -->
+    <!-- 2. WALKTHROUGH PLUS (REVIT PLUGIN) -->
     <section class="band band-wkplus" id="walkthrough-plus">
       <div class="container">
         <span class="kicker">01 / Featured Project</span>
@@ -755,17 +783,20 @@
             </figure>
             <figure style="margin:0;">
               <div class="media-frame">
-                <img src="resources/WKPlus_Flyer_V3_CroppedHeader.png" alt="Walkthrough PLUS project flyer" loading="lazy" />
+                <img src="resources/WKPlus_Flyer_V3_ExtraCroppedHeader.png" alt="Walkthrough PLUS project header banner" loading="lazy" />
               </div>
             </figure>
           </div>
 
           <div class="wkplus-text">
-            <h2 class="project-title">Walkthrough PLUS (+ Neural Lab)</h2>
+            <h2 class="project-title">Walkthrough PLUS (Revit Plugin)</h2>
             <p class="project-meta">Creator &amp; Programming Intern (Neural Lab) &middot; Dec 2025 – Present</p>
             <p class="tech-strip">C# (.NET) &middot; C++ &middot; Autodesk Revit API &middot; Unreal Engine 5 &middot; Datasmith DLL</p>
             <p class="hook">
               A one-click pipeline transferring complex architectural Revit models into interactive Unreal Engine 5 walkthroughs.
+            </p>
+            <p class="story-blurb">
+              This started when I joined Neural Lab and saw an opportunity to pair their Airtouch gesture-control tech with a problem I noticed in my 12th grade architecture class: my classmates spent way too much time wrestling with clunky tools just to walk around and preview their Revit models.
             </p>
             <ul class="bullets">
               <li>Built a Revit .NET C# plugin automating Architecture CAD to Unreal Engine 5 C++ scene translation via the Datasmith DLL pipeline.</li>
@@ -773,6 +804,7 @@
               <li>Integrated Neural Lab&rsquo;s proprietary Airtouch gesture-control technology, mapping real-time hand-tracking telemetry to camera and movement navigation.</li>
             </ul>
             <div class="project-links">
+              <a class="cta-button" href="https://siddhrankumar.com/WalkthroughPLUS-RevitPlugin/#licensing" target="_blank" rel="noopener noreferrer">Buy Plugin &amp; Licensing &rarr;</a>
               <a href="https://github.com/SiddhranKumar/WalkthroughPLUS-RevitPlugin" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
             </div>
           </div>
