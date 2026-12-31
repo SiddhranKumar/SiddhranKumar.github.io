@@ -85,8 +85,8 @@
     }
 
     .band-featherlite {
-      background: #dadada;
-      color: #1c1c1e;
+      background: #18181b;
+      color: #f0f0f2;
     }
 
     .band-youtube {
@@ -246,7 +246,6 @@
     }
 
     .band-dav .tech-strip,
-    .band-featherlite .tech-strip,
     .band-misc .tech-strip {
       border-color: rgba(0, 0, 0, 0.14);
     }
@@ -267,7 +266,6 @@
     }
 
     .band-dav .collab-note,
-    .band-featherlite .collab-note,
     .band-misc .collab-note {
       border-left-color: rgba(0, 0, 0, 0.25);
     }
@@ -316,15 +314,15 @@
     .fun-fact {
       margin: 14px 0 16px;
       padding: 12px 14px;
-      border-left: 2px solid rgba(0, 0, 0, 0.28);
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
-      border-right: 1px solid rgba(0, 0, 0, 0.1);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-      background: rgba(0, 0, 0, 0.04);
+      border-left: 2px solid rgba(255, 255, 255, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 0 3px 3px 0;
       font-size: 0.88rem;
       line-height: 1.5;
-      color: #2c2c30;
+      color: #d4d4d8;
     }
 
     .fun-fact-label {
@@ -335,25 +333,25 @@
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #525258;
+      color: #a1a1aa;
     }
 
     .download-link {
       display: inline-block;
       margin-top: 8px;
       padding: 5px 10px;
-      border: 1px solid rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 2px;
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.78rem;
       text-decoration: none;
-      color: #1c1c1e;
+      color: #f4f4f5;
       transition: background 150ms ease, opacity 150ms ease;
     }
 
     .download-link:hover,
     .download-link:focus-visible {
-      background: rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.08);
       opacity: 1;
     }
 
@@ -383,9 +381,8 @@
       background: rgba(0, 0, 0, 0.2);
     }
 
-    .band-featherlite .media-frame,
     .media-frame.light-border {
-      border-color: rgba(0, 0, 0, 0.14);
+      border-color: rgba(0, 0, 0, 0.12);
       background: rgba(0, 0, 0, 0.04);
     }
 
@@ -456,7 +453,6 @@
       background: #000;
     }
 
-    .band-featherlite .embed-16x9,
     .band-misc .embed-16x9 {
       border-color: rgba(0, 0, 0, 0.14);
     }
@@ -488,20 +484,21 @@
       margin-bottom: 36px;
     }
 
-    /* Procedurally recolors the white transparent PNG using CSS masking */
-    .featherlite-logo-mask {
+    .featherlite-logo-wrap {
+      position: relative;
       width: 240px;
       height: 68px;
+      overflow: hidden;
       margin: 0 0 10px;
-      background-color: #f46c6c;
-      -webkit-mask-image: url('resources/featherlite_logo.png');
-      mask-image: url('resources/featherlite_logo.png');
-      -webkit-mask-size: 320px auto;
-      mask-size: 320px auto;
-      -webkit-mask-position: -46px -126px;
-      mask-position: -46px -126px;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
+    }
+
+    .featherlite-logo-wrap img {
+      position: absolute;
+      width: 320px;
+      max-width: none;
+      height: auto;
+      left: -46px;
+      top: -126px;
     }
 
     .studio-grid {
@@ -509,7 +506,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px;
       padding-top: 28px;
-      border-top: 1px solid rgba(0, 0, 0, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .subcard-title {
@@ -524,10 +521,6 @@
       flex-direction: column;
       gap: 12px;
       margin: 14px 0;
-    }
-
-    .band-featherlite .studio-copy {
-      color: #2f2f33;
     }
 
     /* YouTube split */
@@ -895,10 +888,12 @@
         <span class="kicker">05 / Studio &amp; Earlier Games</span>
         <div class="studio-intro">
           <h2 class="project-title" style="margin-bottom: 8px;">
-            <div class="featherlite-logo-mask" role="img" aria-label="featherLITE Studio"></div>
+            <div class="featherlite-logo-wrap">
+              <img src="resources/featherlite_logo.png" alt="featherLITE Studio" loading="lazy" />
+            </div>
           </h2>
           <p class="project-meta">Founder &middot; Aug 2022 – Present</p>
-          <p class="studio-copy" style="margin:0 0 12px; font-size:0.98rem;">
+          <p style="margin:0 0 12px; font-size:0.98rem; color:#d4d4d8;">
             Student-led video game studio directing a team of ~15. I manage business responsibilities (business licenses, contracts) and oversee releases alongside leading programming on studio titles.
           </p>
           <div class="project-links">
@@ -921,7 +916,7 @@
                 </iframe>
               </div>
             </div>
-            <p class="studio-copy" style="margin:0 0 12px; font-size:0.92rem;">
+            <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
               I built <em>ICARUS</em> in 9th grade with my friends as featherLITE&rsquo;s very first release. It is a narrative game centered around realistic sailing mechanics that kicked off everything we&rsquo;ve built together as a studio since.
             </p>
             <div class="project-links">
@@ -937,7 +932,7 @@
                 <img src="resources/BlockWarriors_GIF_compressed.gif" alt="Block Warriors 2-player PvP gameplay GIF" loading="lazy" />
               </div>
             </div>
-            <p class="studio-copy" style="margin:0 0 12px; font-size:0.92rem;">
+            <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
               A retro 2-player PvP web game designed to be played together on one screen.
             </p>
             <div class="project-links">
@@ -945,7 +940,7 @@
             </div>
             <div class="fun-fact">
               <span class="fun-fact-label">Fun Fact &middot; Early Build</span>
-              It actually started as a single-player platformer before pivoting to a collaborative 2-player game to better fit browser game audiences. You can download an early prototype of that original platformer below if you want to see how much it changed.
+              It actually started as a single-player platformer before pivoting to a collaborative 2-player game to better fit browser game audiences. You can download an early prototype of that original platformer below if you want to see how much it changed!
               <br />
               <a class="download-link" href="resources/BlockWarriors_EarlyDemo.zip" download>Download Early Platformer Demo (.zip &middot; 26.9 MB) &darr;</a>
             </div>
