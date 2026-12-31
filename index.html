@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddhran Kumar — Computer Engineering Portfolio</title>
+  <meta name="description" content="Siddhran Kumar — Computer Engineering @ UCLA. Real-time graphics, engine tools, networked gameplay systems, and digital hardware." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      color: #e8eaed;
+      background: #111214;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 150ms ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      opacity: 0.72;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Full-bleed band wrappers */
+    .band {
+      width: 100%;
+      padding: 68px 24px;
+    }
+
+    .band-header {
+      background: #111214;
+      color: #f1f3f5;
+      padding: 56px 24px 52px;
+      border-bottom: 1px solid #26292e;
+    }
+
+    .band-wkplus {
+      background: #0b2545;
+      color: #eef3f8;
+    }
+
+    .band-gzero {
+      background: #101813;
+      color: #ebf2ed;
+    }
+
+    .band-cmh {
+      background: #252a40;
+      color: #eef0f7;
+    }
+
+    .band-dav {
+      background: #eaedf0;
+      color: #16181c;
+    }
+
+    .band-featherlite {
+      background: #18181b;
+      color: #f0f0f2;
+    }
+
+    .band-youtube {
+      background: #0f0f0f;
+      color: #f1f1f1;
+      border-top: 1px solid #242424;
+    }
+
+    .band-misc {
+      background: #f5f4f0;
+      color: #181816;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Header & Intro */
+    .site-name {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .site-headline {
+      margin: 0 0 22px;
+      max-width: 680px;
+      font-size: 1.05rem;
+      color: #b8bec6;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .link-row a {
+      color: #e2e6eb;
+      text-decoration-color: rgba(226, 230, 235, 0.35);
+    }
+
+    .section-nav {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid #26292e;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8f96a0;
+    }
+
+    .section-nav a {
+      text-decoration: none;
+      color: #9aa1ab;
+    }
+
+    .section-nav a:hover {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    /* Shared Typography & Metadata */
+    .kicker {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.68;
+    }
+
+    .project-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .project-meta {
+      margin: 0 0 12px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      opacity: 0.76;
+    }
+
+    .tech-strip {
+      margin: 0 0 18px;
+      padding: 8px 0;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      border-color: rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .band-dav .tech-strip,
+    .band-misc .tech-strip {
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    .hook {
+      margin: 0 0 16px;
+      font-size: 1.03rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .collab-note {
+      margin: 0 0 16px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.93rem;
+      opacity: 0.9;
+    }
+
+    .band-dav .collab-note,
+    .band-misc .collab-note {
+      border-left-color: rgba(0, 0, 0, 0.25);
+    }
+
+    .bullets {
+      margin: 0 0 20px;
+      padding-left: 18px;
+    }
+
+    .bullets li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .award-line {
+      margin: 0 0 18px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      opacity: 0.82;
+    }
+
+    /* Two-column project grids */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .split-media-wide {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .media-frame {
+      width: 100%;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .media-frame.light-border {
+      border-color: rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .media-caption {
+      margin: 6px 0 0;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      opacity: 0.65;
+    }
+
+    /* Gzero specific visuals */
+    .gzero-media-top {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .gzero-laurel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 0 18px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .gzero-laurel img {
+      width: 84px;
+      flex-shrink: 0;
+      filter: invert(1);
+    }
+
+    .gzero-laurel-text {
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    /* Color Me Happy pixel-art handling */
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .cmh-logo-wrap {
+      max-width: 240px;
+      margin-bottom: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    /* Responsive 16:9 and 9:16 embeds */
+    .embed-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      background: #000;
+    }
+
+    .band-misc .embed-16x9 {
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    .embed-16x9 iframe,
+    .embed-9x16 iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .embed-9x16 {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* featherLITE Studio sub-grid */
+    .studio-intro {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .subcard-title {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .subcard-media-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    /* YouTube split */
+    .yt-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* Misc, SkillsUSA 3-up row, Education & Skills */
+    .misc-section {
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .misc-section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .skillsusa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .video-card-label {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .video-card-sub {
+      margin: 2px 0 0;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #5a5a54;
+    }
+
+    .two-col-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .info-block h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .info-block p {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      color: #2f2f2b;
+    }
+
+    .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      background: #111214;
+      color: #8f96a0;
+      padding: 26px 24px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      border-top: 1px solid #26292e;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .band {
+        padding: 48px 20px;
+      }
+
+      .split,
+      .split-media-wide,
+      .studio-grid,
+      .yt-split,
+      .two-col-info {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      /* On Walkthrough PLUS mobile, show text before tall stacked media */
+      .wkplus-text {
+        order: -1;
+      }
+
+      .gzero-media-top {
+        grid-template-columns: 1fr;
+      }
+
+      .skillsusa-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .embed-9x16 {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER & INTRO -->
+  <header class="band-header" id="top">
+    <div class="container">
+      <h1 class="site-name">Siddhran Kumar</h1>
+      <p class="site-headline">
+        Computer Engineering @ UCLA — real-time graphics, engine tools, networked gameplay systems, and digital hardware.
+      </p>
+
+      <div class="link-row">
+        <a href="mailto:siddhranmkumar@ucla.edu">siddhranmkumar@ucla.edu</a>
+        <a href="https://github.com/SiddhranKumar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/siddhran-kumar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="resources/SiddhranKumar_Resume_Winter2026.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+        <a href="https://featherlite.club" target="_blank" rel="noopener noreferrer">featherLITE</a>
+        <a href="https://www.youtube.com/@wackofeather" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+
+      <nav class="section-nav" aria-label="Portfolio sections">
+        <a href="#walkthrough-plus">Walkthrough PLUS</a>
+        <a href="#gzero">Gzero</a>
+        <a href="#color-me-happy">Color Me Happy</a>
+        <a href="#dav">Digital Audio Visualizer</a>
+        <a href="#featherlite">featherLITE</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#misc">Misc &amp; Education</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. WALKTHROUGH PLUS (+ NEURAL LAB) -->
+    <section class="band band-wkplus" id="walkthrough-plus">
+      <div class="container">
+        <span class="kicker">01 / Featured Project</span>
+        <div class="split split-media-wide">
+          <div class="media-stack">
+            <figure style="margin:0;">
+              <div class="media-frame">
+                <img src="resources/WKPLUS_DemoGif_1_compressed.gif" alt="Walkthrough PLUS Revit-to-Unreal Engine 5 automated import demo" />
+              </div>
+              <figcaption class="media-caption">Automated Revit &rarr; UE5 import &amp; walkthrough demo</figcaption>
+            </figure>
+            <figure style="margin:0;">
+              <div class="media-frame">
+                <img src="resources/WKPlus_Flyer_V3_CroppedHeader.png" alt="Walkthrough PLUS project flyer" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+
+          <div class="wkplus-text">
+            <h2 class="project-title">Walkthrough PLUS (+ Neural Lab)</h2>
+            <p class="project-meta">Creator &amp; Programming Intern (Neural Lab) &middot; Dec 2025 – Present</p>
+            <p class="tech-strip">C# (.NET) &middot; C++ &middot; Autodesk Revit API &middot; Unreal Engine 5 &middot; Datasmith DLL</p>
+            <p class="hook">
+              A one-click pipeline transferring complex architectural Revit models into interactive Unreal Engine 5 walkthroughs.
+            </p>
+            <ul class="bullets">
+              <li>Built a Revit .NET C# plugin automating Architecture CAD to Unreal Engine 5 C++ scene translation via the Datasmith DLL pipeline.</li>
+              <li>Boosted complex scene FPS up to <strong>4&times;</strong> via a C++ import optimizer (light stripping, shadow/tick disabling, distance culling).</li>
+              <li>Integrated Neural Lab&rsquo;s proprietary Airtouch gesture-control technology, mapping real-time hand-tracking telemetry to camera and movement navigation.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/SiddhranKumar/WalkthroughPLUS-RevitPlugin" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. featherLITE – Gzero -->
+    <section class="band band-gzero" id="gzero">
+      <div class="container">
+        <span class="kicker">02 / Featured Project</span>
+        <div class="split">
+          <div>
+            <h2 class="project-title">featherLITE – Gzero</h2>
+            <p class="project-meta">Project Manager / Lead Programmer &middot; Aug 2024 – Present</p>
+            <p class="tech-strip">C# &middot; Unity &middot; Unity Netcode &middot; Steamworks</p>
+            <p class="hook">
+              An in-progress zero-gravity multiplayer shooter developed with the featherLITE student team.
+            </p>
+            <div class="gzero-laurel">
+              <img src="resources/CCS_AWARD_STUDENT_TRANSPARENT.png" alt="Winner — Outstanding Student Project 2025, Sacramento Dev Conference" loading="lazy" />
+              <div class="gzero-laurel-text">
+                <strong>Outstanding Student Project (2025)</strong><br />
+                Capital Creative Showcase &middot; Sacramento Dev Conference
+              </div>
+            </div>
+            <ul class="bullets">
+              <li>Demo won <strong>Outstanding Student Project</strong> at the Sacramento Dev Conference '25.</li>
+              <li>Eliminated server costs via custom host migration networking over Unity Netcode and Steamworks.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://wackofeather.itch.io/g0" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+              <a href="https://featherlite.club" target="_blank" rel="noopener noreferrer">featherLITE &rarr;</a>
+            </div>
+          </div>
+
+          <div class="media-stack">
+            <div class="gzero-media-top">
+              <figure style="margin:0;">
+                <div class="media-frame">
+                  <img src="resources/Gzero_FullShot_Downscaled.png" alt="Gzero cel-shaded zero-gravity character screenshot" loading="lazy" />
+                </div>
+              </figure>
+              <figure style="margin:0;">
+                <div class="media-frame">
+                  <img src="resources/Gzero_ConfPhoto.JPG" alt="Three players testing Gzero live on laptops at a conference booth" loading="lazy" />
+                </div>
+                <figcaption class="media-caption">Live multiplayer booth playtest at SDC '25</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Color Me Happy -->
+    <section class="band band-cmh" id="color-me-happy">
+      <div class="container">
+        <span class="kicker">03 / Featured Project</span>
+        <div class="split">
+          <div>
+            <div class="cmh-logo-wrap">
+              <img src="resources/ColorMeHappy_Logo.png" alt="Color Me Happy pixel-art logo" class="pixelated" loading="lazy" />
+            </div>
+            <div class="media-frame">
+              <img src="resources/ColorMeHappy_DemoGIF.gif" alt="Color Me Happy gameplay GIF showing laser and prism mechanics" class="pixelated" loading="lazy" />
+            </div>
+          </div>
+
+          <div>
+            <h2 class="project-title">Color Me Happy</h2>
+            <p class="project-meta">Main Programmer &middot; Nov 2026 &middot; UCLA ACM Studio Game Jam (Fall 2026)</p>
+            <p class="tech-strip">Godot &middot; GDScript &middot; Procedural Generation &middot; Shaders &middot; 72-Hour Game Jam</p>
+            <p class="hook">
+              A procedurally infinite laser-and-prism puzzle game built with a teammate in under 72 hours.
+            </p>
+            <p class="collab-note">
+              Built with <a href="https://www.linkedin.com/in/chase-maciel-6874b144b/" target="_blank" rel="noopener noreferrer">Chase Maciel</a>. I programmed the core game loop, procedural generation, controls, and basic shaders; Chase handled most of the visuals and music.
+            </p>
+            <p class="award-line">
+              1st Place Team Category &middot; 1st Place Judge Vote (2nd Place Overall)
+            </p>
+            <div class="project-links">
+              <a href="https://officialchaser8.itch.io/color-me-happy" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+              <a href="https://www.linkedin.com/in/chase-maciel-6874b144b/" target="_blank" rel="noopener noreferrer">Chase Maciel (LinkedIn) &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. IEEE UCLA – Digital Audio Visualizer -->
+    <section class="band band-dav" id="dav">
+      <div class="container">
+        <span class="kicker">04 / Hardware Project</span>
+        <div style="max-width: 760px;">
+          <h2 class="project-title">
+            IEEE UCLA – Digital Audio Visualizer
+            <span class="status-tag">In Progress</span>
+          </h2>
+          <p class="project-meta">FPGA Developer &middot; Oct 2026 – Present</p>
+          <p class="tech-strip">SystemVerilog &middot; Xilinx Vivado &middot; Basys 3 FPGA &middot; VGA</p>
+          <p class="hook">
+            A hardware-accelerated audio frequency spectrum visualizer outputting live graphics over VGA.
+          </p>
+          <ul class="bullets">
+            <li>Designing an RTL pipeline and VGA display controller in SystemVerilog using Xilinx Vivado.</li>
+            <li>Simulating logic modules and timing to map audio frequency spectrums to live VGA output on a Basys 3 FPGA board.</li>
+          </ul>
+          <p class="mono" style="margin:0; font-size:0.8rem; opacity:0.68;">
+            // Vivado waveforms &amp; Basys 3 hardware photos will be added once the display pipeline is up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. featherLITE STUDIO & GAMES -->
+    <section class="band band-featherlite" id="featherlite">
+      <div class="container">
+        <span class="kicker">05 / Studio &amp; Earlier Games</span>
+        <div class="studio-intro">
+          <h2 class="project-title">featherLITE Studio</h2>
+          <p class="project-meta">Founder &middot; Aug 2022 – Present</p>
+          <p style="margin:0 0 12px; font-size:0.98rem; color:#d4d4d8;">
+            Student-led video game studio directing a team of ~15. I manage business responsibilities (business licenses, contracts) and oversee releases alongside leading programming on studio titles.
+          </p>
+          <div class="project-links">
+            <a href="https://featherlite.club" target="_blank" rel="noopener noreferrer">featherlite.club &rarr;</a>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <article>
+            <h3 class="subcard-title">ICARUS</h3>
+            <p class="project-meta">2023 &middot; featherLITE's First Release</p>
+            <div class="subcard-media-pair">
+              <div class="embed-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/dstUAeOeQ5c"
+                  title="featherLITE - ICARUS Trailer"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="media-frame">
+                <img src="resources/ICARUS_Screenshot.jpg" alt="ICARUS tropical island and dock screenshot" loading="lazy" />
+              </div>
+            </div>
+            <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
+              A narrative video game that features realistic sailing mechanics.
+            </p>
+            <div class="project-links">
+              <a href="https://featherlite.itch.io/icarus" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+              <a href="https://www.youtube.com/watch?v=dstUAeOeQ5c" target="_blank" rel="noopener noreferrer">Watch Trailer &rarr;</a>
+            </div>
+          </article>
+
+          <article>
+            <h3 class="subcard-title">Block Warriors</h3>
+            <p class="project-meta">2-Player PvP Web Game &middot; featherLITE</p>
+            <div class="subcard-media-pair">
+              <div class="media-frame">
+                <img src="resources/BlockWarriors_GIF_compressed.gif" alt="Block Warriors 2-player PvP gameplay GIF" loading="lazy" />
+              </div>
+            </div>
+            <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
+              A retro 2-player PvP web game published under featherLITE.
+            </p>
+            <div class="project-links">
+              <a href="https://featherlite.itch.io/block-warriors" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. YOUTUBE (wackofeather) -->
+    <section class="band band-youtube" id="youtube">
+      <div class="container">
+        <span class="kicker">06 / Media &amp; Visual Storytelling</span>
+        <div class="yt-split">
+          <div>
+            <h2 class="project-title">wackofeather</h2>
+            <p class="project-meta">YouTube Channel – Content Creator &middot; Mar 2023 – Present</p>
+            <p class="tech-strip">~1,100 subscribers &middot; ~150,000 views &middot; ~7,500 lifetime watch-hours</p>
+            <p class="hook">
+              A creative outlet where I got serious about exploring art, practicing video production, and learning 3D animation.
+            </p>
+            <p style="margin:0 0 20px; font-size:0.95rem; color:#cfcfcf;">
+              I script, edit, and animate short- and long-form essays analyzing movies, TV, and video games—sharpening how I break down complex design ideas clearly and concisely. Featured example: <em>&ldquo;Buzzy Bees was PEAK Minecraft&rdquo;</em> (1 min, ~10.9K views).
+            </p>
+            <div class="project-links">
+              <a href="https://www.youtube.com/@wackofeather" target="_blank" rel="noopener noreferrer">YouTube Channel &rarr;</a>
+              <a href="https://www.youtube.com/shorts/PcKM_HeyPwA" target="_blank" rel="noopener noreferrer">Watch Featured Short &rarr;</a>
+            </div>
+          </div>
+
+          <div class="embed-9x16">
+            <iframe
+              src="https://www.youtube.com/embed/PcKM_HeyPwA"
+              title="Buzzy Bees was PEAK Minecraft — wackofeather"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MISCELLANEOUS, EDUCATION & SKILLS -->
+    <section class="band band-misc" id="misc">
+      <div class="container">
+
+        <!-- SkillsUSA 3-column progression -->
+        <div class="misc-section">
+          <span class="kicker">07 / Miscellaneous</span>
+          <h2 class="project-title">SkillsUSA 3D Visualization &amp; Animation</h2>
+          <p class="project-meta">Apr 2025 – June 2026 &middot; CA State Silver &rarr; CA State Gold &rarr; 10th Place, Nationals</p>
+
+          <div class="skillsusa-grid">
+            <div>
+              <div class="embed-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/EVlOrO9rfD4"
+                  title="SkillsUSA California 2025 - 3D Viz/Anim State SILVER"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="video-card-label">CA State Silver (2025)</p>
+              <p class="video-card-sub">3D Viz/Anim Submission</p>
+            </div>
+
+            <div>
+              <div class="embed-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/LX1Q5hj0UhM"
+                  title="SkillsUSA California 2026 - 3D Viz/Anim State GOLD"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="video-card-label">CA State Gold (2026)</p>
+              <p class="video-card-sub">3D Viz/Anim Submission</p>
+            </div>
+
+            <div>
+              <div class="embed-16x9">
+                <iframe
+                  src="https://www.youtube.com/embed/poMyPtr3OUA"
+                  title="SkillsUSA NLSC 2026 - 3D Viz/Anim Submission"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="video-card-label">10th Place, Nationals (2026)</p>
+              <p class="video-card-sub">NLSC Submission</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Credits -->
+        <div class="misc-section">
+          <div class="two-col-info">
+            <div class="info-block">
+              <h3>TEDxFolsomHighSchool &middot; Student Speaker</h3>
+              <p class="mono" style="font-size:0.76rem; color:#5a5a54; margin-bottom:6px;">Dec 2023 – Apr 2024</p>
+              <p>
+                Delivered <em>&ldquo;The Art of Technology: Where STEM and Creativity Converge.&rdquo;</em>
+              </p>
+              <p><a href="https://youtu.be/DxTknIk9BvM" target="_blank" rel="noopener noreferrer">Watch Talk &rarr;</a></p>
+            </div>
+
+            <div class="info-block">
+              <h3>Folsom TV &middot; Volunteer Camera Operator</h3>
+              <p class="mono" style="font-size:0.76rem; color:#5a5a54; margin-bottom:6px;">May 2022 – July 2025</p>
+              <p>
+                Filmed official livestreams for FCUSD graduations and City of Folsom community events.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Skills -->
+        <div class="misc-section">
+          <div class="two-col-info">
+            <div class="info-block">
+              <h3>Education</h3>
+              <p>
+                <strong>University of California, Los Angeles (UCLA)</strong><br />
+                B.S., Computer Engineering &middot; Sept 2026 – June 2029 (3-year track via dual-enrollment credits)
+              </p>
+              <p>
+                <strong>Relevant Coursework:</strong> Intro to Computer Organization (CS 33), Probability &amp; Statistics (ECE 131A).<br />
+                <strong>In Progress:</strong> Software Construction (CS 35L), Algorithms &amp; Complexity (CS 180), Digital Logic Design (CS M51A).
+              </p>
+            </div>
+
+            <div class="info-block">
+              <h3>Skills</h3>
+              <p><strong>Languages &amp; Systems:</strong> C, C++, C#, .NET, Python, SystemVerilog, Git</p>
+              <p><strong>Engines &amp; Graphics:</strong> Unity, Unity Netcode, Unreal Engine 5 (Blueprint/C++), Shader Graphs</p>
+              <p><strong>CAD, VFX &amp; Video:</strong> Blender, Autodesk Fusion 360 (Certified), Premiere Pro, DaVinci Resolve</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Siddhran Kumar &middot; UCLA Computer Engineering</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</body>
+</html>
