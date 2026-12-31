@@ -107,6 +107,22 @@
     }
 
     /* Header & Intro */
+    .header-grid {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .header-photo {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 4px;
+      border: 1px solid #2e3238;
+    }
+
     .site-name {
       margin: 0 0 10px;
       font-size: clamp(1.9rem, 3.6vw, 2.55rem);
@@ -135,27 +151,30 @@
       text-decoration-color: rgba(226, 230, 235, 0.35);
     }
 
-    .section-nav {
-      margin-top: 30px;
-      padding-top: 18px;
+    .header-details {
+      margin-top: 26px;
+      padding-top: 20px;
       border-top: 1px solid #26292e;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      font-size: 0.82rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 36px;
+      font-size: 0.88rem;
+      color: #c5cbd3;
+      line-height: 1.55;
+    }
+
+    .header-details strong {
+      color: #f1f3f5;
+    }
+
+    .header-details-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: #8f96a0;
-    }
-
-    .section-nav a {
-      text-decoration: none;
-      color: #9aa1ab;
-    }
-
-    .section-nav a:hover {
-      color: #ffffff;
-      opacity: 1;
     }
 
     /* Shared Typography & Metadata */
@@ -420,7 +439,7 @@
       align-items: center;
     }
 
-    /* Misc, SkillsUSA 3-up row, Education & Skills */
+    /* Misc & SkillsUSA 3-up row */
     .misc-section {
       padding-bottom: 40px;
       margin-bottom: 40px;
@@ -498,6 +517,21 @@
         padding: 48px 20px;
       }
 
+      .header-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .header-photo {
+        width: 112px;
+        height: 112px;
+      }
+
+      .header-details {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
       .split,
       .split-media-wide,
       .studio-grid,
@@ -532,29 +566,43 @@
   <!-- 1. HEADER & INTRO -->
   <header class="band-header" id="top">
     <div class="container">
-      <h1 class="site-name">Siddhran Kumar</h1>
-      <p class="site-headline">
-        Computer Engineering @ UCLA — real-time graphics, engine tools, networked gameplay systems, and digital hardware.
-      </p>
+      <div class="header-grid">
+        <img
+          src="resources/CroppedHeadshot.jpg"
+          alt="Siddhran Kumar"
+          class="header-photo"
+        />
+        <div>
+          <h1 class="site-name">Siddhran Kumar</h1>
+          <p class="site-headline">
+            Computer Engineering @ UCLA — real-time graphics, engine tools, networked gameplay systems, and digital hardware.
+          </p>
 
-      <div class="link-row">
-        <a href="mailto:siddhranmkumar@ucla.edu">siddhranmkumar@ucla.edu</a>
-        <a href="https://github.com/SiddhranKumar" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/siddhran-kumar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="resources/SiddhranKumar_Resume_Winter2026.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-        <a href="https://featherlite.club" target="_blank" rel="noopener noreferrer">featherLITE</a>
-        <a href="https://www.youtube.com/@wackofeather" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <div class="link-row">
+            <a href="mailto:siddhranmkumar@ucla.edu">siddhranmkumar@ucla.edu</a>
+            <a href="https://github.com/SiddhranKumar" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/siddhran-kumar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="resources/SiddhranKumar_Resume_Winter2026.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+            <a href="https://featherlite.club" target="_blank" rel="noopener noreferrer">featherLITE</a>
+            <a href="https://www.youtube.com/@wackofeather" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
       </div>
 
-      <nav class="section-nav" aria-label="Portfolio sections">
-        <a href="#walkthrough-plus">Walkthrough PLUS</a>
-        <a href="#gzero">Gzero</a>
-        <a href="#color-me-happy">Color Me Happy</a>
-        <a href="#dav">Digital Audio Visualizer</a>
-        <a href="#featherlite">featherLITE</a>
-        <a href="#youtube">YouTube</a>
-        <a href="#misc">Misc &amp; Education</a>
-      </nav>
+      <div class="header-details">
+        <div>
+          <span class="header-details-label">Education &amp; Coursework</span>
+          <strong>UCLA</strong> &middot; B.S., Computer Engineering (Sept 2026 – June 2029, 3-year track)<br />
+          <strong>Completed:</strong> Intro to Computer Organization (CS 33), Probability &amp; Statistics (ECE 131A)<br />
+          <strong>In Progress:</strong> Software Construction (CS 35L), Algorithms &amp; Complexity (CS 180), Digital Logic Design (CS M51A)
+        </div>
+        <div>
+          <span class="header-details-label">Skills</span>
+          <strong>Languages &amp; Systems:</strong> C, C++, C#, .NET, Python, SystemVerilog, Git<br />
+          <strong>Engines &amp; Graphics:</strong> Unity, Unity Netcode, Unreal Engine 5 (Blueprint/C++), Shader Graphs<br />
+          <strong>CAD, VFX &amp; Video:</strong> Blender, Autodesk Fusion 360 (Certified), Premiere Pro, DaVinci Resolve
+        </div>
+      </div>
     </div>
   </header>
 
@@ -803,7 +851,7 @@
       </div>
     </section>
 
-    <!-- 8. MISCELLANEOUS, EDUCATION & SKILLS -->
+    <!-- 8. MISCELLANEOUS -->
     <section class="band band-misc" id="misc">
       <div class="container">
 
@@ -876,30 +924,6 @@
               <p>
                 Filmed official livestreams for FCUSD graduations and City of Folsom community events.
               </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Education & Skills -->
-        <div class="misc-section">
-          <div class="two-col-info">
-            <div class="info-block">
-              <h3>Education</h3>
-              <p>
-                <strong>University of California, Los Angeles (UCLA)</strong><br />
-                B.S., Computer Engineering &middot; Sept 2026 – June 2029 (3-year track via dual-enrollment credits)
-              </p>
-              <p>
-                <strong>Relevant Coursework:</strong> Intro to Computer Organization (CS 33), Probability &amp; Statistics (ECE 131A).<br />
-                <strong>In Progress:</strong> Software Construction (CS 35L), Algorithms &amp; Complexity (CS 180), Digital Logic Design (CS M51A).
-              </p>
-            </div>
-
-            <div class="info-block">
-              <h3>Skills</h3>
-              <p><strong>Languages &amp; Systems:</strong> C, C++, C#, .NET, Python, SystemVerilog, Git</p>
-              <p><strong>Engines &amp; Graphics:</strong> Unity, Unity Netcode, Unreal Engine 5 (Blueprint/C++), Shader Graphs</p>
-              <p><strong>CAD, VFX &amp; Video:</strong> Blender, Autodesk Fusion 360 (Certified), Premiere Pro, DaVinci Resolve</p>
             </div>
           </div>
         </div>
