@@ -152,29 +152,59 @@
     }
 
     .header-details {
-      margin-top: 26px;
-      padding-top: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid #26292e;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 36px;
-      font-size: 0.88rem;
-      color: #c5cbd3;
-      line-height: 1.55;
+      gap: 28px 40px;
+      font-size: 0.9rem;
+      color: #d0d5dc;
+      line-height: 1.5;
     }
 
     .header-details strong {
       color: #f1f3f5;
+      font-weight: 600;
+    }
+
+    .header-details-col + .header-details-col {
+      border-left: 1px solid #26292e;
+      padding-left: 40px;
     }
 
     .header-details-label {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 14px;
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #8f96a0;
+    }
+
+    .detail-item {
+      margin-bottom: 14px;
+    }
+
+    .detail-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-sublabel {
+      display: block;
+      margin-bottom: 3px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #8f96a0;
+    }
+
+    .detail-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: #9aa1ab;
+      line-height: 1.48;
     }
 
     /* Shared Typography & Metadata */
@@ -529,7 +559,14 @@
 
       .header-details {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 24px;
+      }
+
+      .header-details-col + .header-details-col {
+        border-left: 0;
+        padding-left: 0;
+        padding-top: 22px;
+        border-top: 1px solid #26292e;
       }
 
       .split,
@@ -590,18 +627,44 @@
       </div>
 
       <div class="header-details">
-        <div>
+        <div class="header-details-col">
           <span class="header-details-label">Education &amp; Coursework</span>
-          <strong>UCLA</strong> &middot; B.S., Computer Engineering (Sept 2026 – June 2029)<br />
-          3-year track via community college credits completed during high school (lower-division math, physics, CS 31 &amp; CS 32, and general education)<br />
-          <strong>Relevant Coursework:</strong> Intro to Computer Organization (CS 33), Probability &amp; Statistics (ECE 131A)<br />
-          <strong>In Progress:</strong> Software Construction (CS 35L), Algorithms &amp; Complexity (CS 180), Digital Logic Design (CS M51A)
+
+          <div class="detail-item">
+            <strong>UCLA</strong> &middot; B.S., Computer Engineering <span class="mono" style="font-size:0.8em; color:#8f96a0;">(Sept 2026 – June 2029)</span>
+            <span class="detail-note">
+              3-year track via community college credits completed during high school (lower-division math, physics, CS 31 &amp; CS 32, and general education).
+            </span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-sublabel">Relevant Coursework</span>
+            Intro to Computer Organization (CS 33), Probability &amp; Statistics (ECE 131A)
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-sublabel">In Progress</span>
+            Software Construction (CS 35L), Algorithms &amp; Complexity (CS 180), Digital Logic Design (CS M51A)
+          </div>
         </div>
-        <div>
+
+        <div class="header-details-col">
           <span class="header-details-label">Skills</span>
-          <strong>Languages &amp; Systems:</strong> C, C++, C#, .NET, Python, SystemVerilog, Git<br />
-          <strong>Engines &amp; Graphics:</strong> Unity, Unity Netcode, Unreal Engine 5 (Blueprint/C++), Shader Graphs<br />
-          <strong>CAD, VFX &amp; Video:</strong> Blender, Autodesk Fusion 360 (Certified), Premiere Pro, DaVinci Resolve
+
+          <div class="detail-item">
+            <span class="detail-sublabel">Languages &amp; Systems</span>
+            C, C++, C#, .NET, Python, SystemVerilog, Git
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-sublabel">Engines &amp; Graphics</span>
+            Unity, Unity Netcode, Unreal Engine 5 (Blueprint/C++), Shader Graphs
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-sublabel">CAD, VFX &amp; Video</span>
+            Blender, Autodesk Fusion 360 (Certified), Premiere Pro, DaVinci Resolve
+          </div>
         </div>
       </div>
     </div>
