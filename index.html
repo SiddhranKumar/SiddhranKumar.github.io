@@ -310,6 +310,51 @@
       opacity: 0.82;
     }
 
+    /* Fun fact callout */
+    .fun-fact {
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      border-left: 2px solid rgba(255, 255, 255, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 3px 3px 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #d4d4d8;
+    }
+
+    .fun-fact-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .download-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: #f4f4f5;
+      transition: background 150ms ease, opacity 150ms ease;
+    }
+
+    .download-link:hover,
+    .download-link:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      opacity: 1;
+    }
+
     /* Two-column project grids */
     .split {
       display: grid;
@@ -849,12 +894,9 @@
                   allowfullscreen>
                 </iframe>
               </div>
-              <div class="media-frame">
-                <img src="resources/ICARUS_Screenshot.png" alt="ICARUS tropical island and dock screenshot" loading="lazy" />
-              </div>
             </div>
             <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
-              A narrative video game that features realistic sailing mechanics.
+              I built <em>ICARUS</em> in 9th grade with my friends as featherLITE&rsquo;s very first release—a narrative game centered around realistic sailing mechanics that kicked off everything we&rsquo;ve built together as a studio since.
             </p>
             <div class="project-links">
               <a href="https://featherlite.itch.io/icarus" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
@@ -871,8 +913,14 @@
               </div>
             </div>
             <p style="margin:0 0 12px; font-size:0.92rem; color:#d4d4d8;">
-              A retro 2-player PvP web game published under featherLITE.
+              <em>Block Warriors</em> actually began as a single-player platformer. As we got a better sense of who plays browser games, we pivoted it into a fast, retro 2-player PvP game meant to be picked up and played together on one screen.
             </p>
+            <div class="fun-fact">
+              <span class="fun-fact-label">Fun Fact &middot; Early Build</span>
+              It was a completely different game early on—if you want to see the original single-player platformer direction before the pivot, you can grab an archived prototype below.
+              <br />
+              <a class="download-link" href="resources/BlockWarriors_EarlyDemo.zip" download>Download Early Platformer Demo (.zip &middot; 26.9 MB) &darr;</a>
+            </div>
             <div class="project-links">
               <a href="https://featherlite.itch.io/block-warriors" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
             </div>
