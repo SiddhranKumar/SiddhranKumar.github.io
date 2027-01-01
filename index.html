@@ -108,15 +108,15 @@
 
     /* Header & Intro */
     .header-grid {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
+      display: flex;
       gap: 28px;
-      align-items: start;
+      align-items: center;
     }
 
     .header-photo {
-      width: 140px;
-      height: 140px;
+      width: 172px;
+      height: 172px;
+      flex-shrink: 0;
       object-fit: cover;
       object-position: center top;
       border-radius: 4px;
@@ -746,7 +746,8 @@
       }
 
       .header-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 18px;
       }
 
@@ -833,7 +834,7 @@
           </p>
 
           <div class="link-row">
-            <a href="mailto:siddhranmkumar@ucla.edu">siddhranmkumar@ucla.edu</a>
+            <a href="mailto:siddhranmkumar@gmail.com">siddhranmkumar@gmail.com</a>
             <a href="https://github.com/SiddhranKumar" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/siddhran-kumar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="resources/SiddhranKumar_Resume_Winter2026.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
