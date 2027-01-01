@@ -399,6 +399,11 @@
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     }
 
+    .split-cmh {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+    }
+
     .media-stack {
       display: flex;
       flex-direction: column;
@@ -520,8 +525,9 @@
     }
 
     .cmh-logo-wrap {
-      max-width: 240px;
-      margin-bottom: 14px;
+      display: inline-block;
+      max-width: 210px;
+      margin: 0 0 14px;
       border-radius: 3px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       overflow: hidden;
@@ -721,6 +727,7 @@
 
       .split,
       .split-media-wide,
+      .split-cmh,
       .studio-grid,
       .yt-split,
       .two-col-info {
@@ -933,18 +940,13 @@
     <section class="band band-cmh" id="color-me-happy">
       <div class="container">
         <span class="kicker">03 / Featured Project</span>
-        <div class="split">
+        <div class="split split-cmh">
           <div>
-            <div class="cmh-logo-wrap">
-              <img src="resources/ColorMeHappy_Logo.png" alt="Color Me Happy pixel-art logo" class="pixelated" loading="lazy" />
-            </div>
-            <div class="media-frame">
-              <img src="resources/ColorMeHappy_DemoGIF.gif" alt="Color Me Happy gameplay GIF showing laser and prism mechanics" class="pixelated" loading="lazy" />
-            </div>
-          </div>
-
-          <div>
-            <h2 class="project-title">Color Me Happy</h2>
+            <h2 class="project-title" style="margin-bottom: 14px;">
+              <div class="cmh-logo-wrap">
+                <img src="resources/ColorMeHappy_Logo.png" alt="Color Me Happy" class="pixelated" loading="lazy" />
+              </div>
+            </h2>
             <p class="project-meta">Main Programmer &middot; Nov 2026 &middot; UCLA ACM Studio Game Jam (Fall 2026)</p>
             <p class="tech-strip">Godot &middot; GDScript &middot; Procedural Generation &middot; Shaders &middot; 72-Hour Game Jam</p>
             <p class="hook">
@@ -960,6 +962,10 @@
               <a href="https://officialchaser8.itch.io/color-me-happy" target="_blank" rel="noopener noreferrer">Play on itch.io &rarr;</a>
               <a href="https://www.linkedin.com/in/chase-maciel-6874b144b/" target="_blank" rel="noopener noreferrer">Chase Maciel (LinkedIn) &rarr;</a>
             </div>
+          </div>
+
+          <div class="media-frame">
+            <img src="resources/ColorMeHappy_DemoGIF.gif" alt="Color Me Happy gameplay GIF showing laser and prism mechanics" class="pixelated" loading="lazy" />
           </div>
         </div>
       </div>
