@@ -663,6 +663,27 @@
       align-items: center;
     }
 
+    .yt-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .yt-header-row .project-meta {
+      margin-bottom: 0;
+    }
+
+    .yt-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
     /* Misc & SkillsUSA 3-up row */
     .misc-section {
       padding-bottom: 40px;
@@ -784,6 +805,11 @@
       .two-col-info {
         grid-template-columns: 1fr;
         gap: 28px;
+      }
+
+      .yt-avatar {
+        width: 60px;
+        height: 60px;
       }
 
       /* On Walkthrough PLUS mobile, show text before tall stacked media */
@@ -1129,8 +1155,18 @@
         <span class="kicker">Media &amp; Visual Storytelling</span>
         <div class="yt-split">
           <div>
-            <h2 class="project-title">wackofeather</h2>
-            <p class="project-meta">YouTube Channel – Content Creator &middot; Mar 2023 – Present</p>
+            <div class="yt-header-row">
+              <div>
+                <h2 class="project-title">wackofeather</h2>
+                <p class="project-meta">YouTube Channel – Content Creator &middot; Mar 2023 – Present</p>
+              </div>
+              <img
+                src="resources/wackofeather_profile.jpg"
+                alt="wackofeather channel avatar"
+                class="yt-avatar"
+                loading="lazy"
+              />
+            </div>
             <p class="tech-strip">~1,100 subscribers &middot; ~150,000 views &middot; ~7,500 lifetime watch-hours</p>
             <p class="hook">
               A creative outlet where I got serious about exploring art and sharpening my video production, scripting, and editing skills.
