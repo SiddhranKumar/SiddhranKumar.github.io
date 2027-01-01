@@ -701,11 +701,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 40px;
-    }
-
-    .info-block {
-      display: flex;
-      flex-direction: column;
+      align-items: start;
     }
 
     .info-block h3 {
@@ -720,13 +716,15 @@
       color: #2f2f2b;
     }
 
-    .info-block .embed-16x9 {
-      margin-top: auto;
-      padding-top: 0;
-    }
-
     .info-block p:last-child {
       margin-bottom: 0;
+    }
+
+    .info-block .embed-caption {
+      margin: 6px 0 0;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #5a5a54;
     }
 
     .site-footer {
@@ -1236,7 +1234,7 @@
               <h3>Folsom TV &middot; Volunteer Camera Operator</h3>
               <p class="mono" style="font-size:0.76rem; color:#5a5a54; margin-bottom:6px;">May 2022 – July 2025</p>
               <p>
-                Filmed official livestreams for FCUSD graduations and City of Folsom community events. I filmed my own high school&rsquo;s graduations every year while I was a student—all the way up until my own.
+                Filmed official livestreams for FCUSD graduations and City of Folsom community events.
               </p>
               <div class="embed-16x9" style="margin-top: 12px;">
                 <iframe
@@ -1247,6 +1245,9 @@
                   allowfullscreen>
                 </iframe>
               </div>
+              <p class="embed-caption">
+                I filmed my own high school&rsquo;s graduations every year while I was a student—all the way up until my own.
+              </p>
             </div>
           </div>
         </div>
